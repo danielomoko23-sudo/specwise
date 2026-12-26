@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-board: #101a26;
+  --color-panel: #192738;
+  --color-text: #eef2f5;
+  --color-muted: #9fb0c3;
+  --color-copper: #d99058;
+}
+
+body {
+  margin: 0;
+  background: var(--color-board);
+  color: var(--color-text);
+}

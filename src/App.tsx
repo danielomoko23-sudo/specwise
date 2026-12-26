@@ -3,6 +3,7 @@ import { AppWindow, Cpu, Gauge, HardDrive, MemoryStick, Monitor } from 'lucide-r
 import AppShell from './components/layout/AppShell'
 import SpecCard from './components/dashboard/SpecCard'
 import HardwareForm from './components/input/HardwareForm'
+import ProfilePanel from './components/profiles/ProfilePanel'
 import type { HardwareProfile } from './types/hardware'
 
 const emptyProfile: HardwareProfile = {
@@ -30,6 +31,7 @@ export default function App() {
         <SpecCard label="Operating system" value={profile.os} icon={AppWindow} />
       </div>
       <HardwareForm onSave={setProfile} />
+      <ProfilePanel current={profile} onOpen={setProfile} />
     </AppShell>
   )
 }

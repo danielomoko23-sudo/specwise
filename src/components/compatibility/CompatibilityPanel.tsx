@@ -3,6 +3,7 @@ import software from '../../data/software.json'
 import type { HardwareProfile } from '../../types/hardware'
 import type { Software } from '../../types/software'
 import { checkRequirements } from '../../utils/compatibility'
+import UpgradeList from './UpgradeList'
 
 const programs: Software[] = software
 
@@ -49,6 +50,8 @@ export default function CompatibilityPanel({ hardware }: { hardware: HardwarePro
           </div>
         )
       })}
+
+      <UpgradeList hardware={hardware} program={program} />
 
       <p className="mt-4 text-sm text-muted">
         Meeting the minimum does not guarantee good performance. Items not shown here,

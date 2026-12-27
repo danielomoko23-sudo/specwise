@@ -1,8 +1,10 @@
 import { useState } from 'react'
+import { Download } from 'lucide-react'
 import software from '../../data/software.json'
 import type { HardwareProfile } from '../../types/hardware'
 import type { Software } from '../../types/software'
 import { checkRequirements } from '../../utils/compatibility'
+import { exportPdf } from '../../utils/exportPdf'
 import UpgradeList from './UpgradeList'
 
 const programs: Software[] = software
@@ -10,6 +12,7 @@ const programs: Software[] = software
 export default function CompatibilityPanel({ hardware }: { hardware: HardwareProfile }) {
   const [selectedId, setSelectedId] = useState(programs[0].id)
   const program = programs.find((item) => item.id === selectedId) ?? programs[0]
+  const isEmpty = Object.values(hardware).every((value) => value === null)
 
   const groups = [
     { title: 'Minimum requirements', needs: program.minimum },
@@ -52,6 +55,16 @@ export default function CompatibilityPanel({ hardware }: { hardware: HardwarePro
       })}
 
       <UpgradeList hardware={hardware} program={program} />
+
+      <button
+        type="button"
+        disabled={isEmpty}
+        onClick={() => exportPdf(hardware, program)}
+        className="mt-4 flex cursor-pointer items-center gap-2 rounded bg-copper px-4 py-2 font-semibold text-board disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <Download size={18} aria-hidden="true" />
+        Download PDF report
+      </button>
 
       <p className="mt-4 text-sm text-muted">
         Meeting the minimum does not guarantee good performance. Items not shown here,

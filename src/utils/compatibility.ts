@@ -25,7 +25,6 @@ function checkGb(item: string, needed: number, yours: number | null): CheckResul
 }
 
 function checkWindows(needed: number, os: string | null): CheckResult {
-  // Finds the number after the word "Windows"
   const match = os?.match(/windows\s*(\d+(\.\d+)?)/i)
   let status: Status = 'Unable to determine'
 
@@ -37,6 +36,11 @@ function checkWindows(needed: number, os: string | null): CheckResult {
   }
 
   return { item: 'Windows', needs: `Windows ${needed}`, yours: os ?? 'Not added', status }
+}
+
+// For parts we cannot compare reliably, such as processors and graphics cards
+function cannotCompare(item: string, needs: string, yours: string | null): CheckResult {
+  return { item, needs, yours: yours ?? 'Not added', status: 'Unable to determine' }
 }
 
 export function checkRequirements(
@@ -55,12 +59,10 @@ export function checkRequirements(
     results.push(checkWindows(needs.windows, hardware.os))
   }
   if (needs.cpu !== null) {
-    results.push({
-      item: 'Processor (CPU)',
-      needs: needs.cpu,
-      yours: hardware.cpu ?? 'Not added',
-      status: 'Unable to determine',
-    })
+    results.push(cannotCompare('Processor (CPU)', needs.cpu, hardware.cpu))
+  }
+  if (needs.gpu) {
+    results.push(cannotCompare('Graphics (GPU)', needs.gpu, hardware.gpu))
   }
 
   return results

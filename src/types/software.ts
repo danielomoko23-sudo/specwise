@@ -3,6 +3,7 @@ export interface Requirements {
   vramGb: number | null
   windows: number | null
   cpu: string | null
+  gpu?: string
 }
 
 export interface Software {

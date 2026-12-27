@@ -1,0 +1,26 @@
+[
+  {
+    "id": "blender",
+    "name": "Blender",
+    "source": "https://www.blender.org/download/requirements/",
+    "checked": "2026-12-27",
+    "minimum": { "ramGb": 8, "vramGb": 2, "windows": 8.1, "cpu": "4 cores with SSE4.2" },
+    "recommended": { "ramGb": 32, "vramGb": 8, "windows": 11, "cpu": "8 cores" }
+  },
+  {
+    "id": "vscode",
+    "name": "Visual Studio Code",
+    "source": "https://code.visualstudio.com/docs/supporting/requirements",
+    "checked": "2026-12-27",
+    "minimum": { "ramGb": null, "vramGb": null, "windows": null, "cpu": null },
+    "recommended": { "ramGb": 1, "vramGb": null, "windows": null, "cpu": "1.6 GHz or faster" }
+  },
+  {
+    "id": "photoshop",
+    "name": "Adobe Photoshop",
+    "source": "https://helpx.adobe.com/photoshop/desktop/get-started/technical-requirements-installation/adobe-photoshop-on-desktop-technical-requirements.html",
+    "checked": "2026-12-27",
+    "minimum": { "ramGb": 8, "vramGb": 1.5, "windows": 10, "cpu": "Multicore processor with AVX2" },
+    "recommended": { "ramGb": null, "vramGb": 2, "windows": null, "cpu": null }
+  }
+]

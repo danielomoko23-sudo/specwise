@@ -4,6 +4,7 @@ import AppShell from './components/layout/AppShell'
 import SpecCard from './components/dashboard/SpecCard'
 import HardwareForm from './components/input/HardwareForm'
 import ProfilePanel from './components/profiles/ProfilePanel'
+import CompatibilityPanel from './components/compatibility/CompatibilityPanel'
 import explanations from './data/explanations.json'
 import type { HardwareProfile } from './types/hardware'
 
@@ -33,6 +34,7 @@ export default function App() {
       </div>
       <HardwareForm onSave={setProfile} />
       <ProfilePanel current={profile} onOpen={setProfile} />
+      <CompatibilityPanel hardware={profile} />
     </AppShell>
   )
 }

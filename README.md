@@ -1,75 +1,36 @@
-# React + TypeScript + Vite
+# SpecWise
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SpecWise helps beginner PC users understand their computer hardware, check software requirements and see upgrade suggestions.
 
-Currently, two official plugins are available:
+**Live app:** https://specwise-tau.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
+- Type in PC details or upload a Windows DxDiag report
+- Plain-language explanation of each part
+- Check Blender, Visual Studio Code and Adobe Photoshop requirements
+- Rule-based upgrade suggestions
+- Save and delete PC profiles in your browser
+- Download a PDF report
 
-## React Compiler
+## Privacy
+Reports are read inside your browser and are not uploaded. Saved profiles stay in your browser.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Limitations
+- Only English DxDiag text reports are supported
+- Processor performance is not compared
+- Storage space is not checked
+- Meeting minimum requirements does not guarantee good performance
 
-## Expanding the ESLint configuration
+## Built with
+React, TypeScript, Vite, Tailwind CSS, Lucide React, jsPDF, Vercel
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run it on your computer
+You need Node.js 20.19+ or 22.12+.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Author
+Daniel Omoko

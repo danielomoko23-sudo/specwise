@@ -13,21 +13,21 @@ const fields: { name: keyof FormValues; label: string; example: string }[] = [
   { name: 'os', label: 'Operating system', example: 'Windows 11' },
 ]
 
-const emptyValues: FormValues = {
-  cpu: '',
-  ramGb: '',
-  gpu: '',
-  vramGb: '',
-  storageGb: '',
-  os: '',
-}
-
 interface HardwareFormProps {
+  initial?: HardwareProfile | null
   onSave: (profile: HardwareProfile) => void
 }
 
-export default function HardwareForm({ onSave }: HardwareFormProps) {
-  const [values, setValues] = useState<FormValues>(emptyValues)
+export default function HardwareForm({ initial, onSave }: HardwareFormProps) {
+  // Start with the report details if there are any, otherwise empty boxes
+  const [values, setValues] = useState<FormValues>(() => ({
+    cpu: initial?.cpu ?? '',
+    ramGb: initial?.ramGb?.toString() ?? '',
+    gpu: initial?.gpu ?? '',
+    vramGb: initial?.vramGb?.toString() ?? '',
+    storageGb: initial?.storageGb?.toString() ?? '',
+    os: initial?.os ?? '',
+  }))
   const [errors, setErrors] = useState<FormErrors>({})
 
   const handleSubmit: ComponentProps<'form'>['onSubmit'] = (event) => {

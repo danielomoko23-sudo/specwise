@@ -24,6 +24,21 @@ function checkGb(item: string, needed: number, yours: number | null): CheckResul
   }
 }
 
+function checkVram(needed: number, yours: number | null, gpu: string | null): CheckResult {
+  const result = checkGb('Video memory (VRAM)', needed, yours)
+  // Recognises common names of built-in graphics
+  const builtIn = /intel.*(\bu?hd\b|iris)|radeon.*graphics/i.test(gpu ?? '')
+
+  if (builtIn && result.status === 'Does not meet') {
+    return {
+      ...result,
+      status: 'Unable to determine',
+      yours: `${result.yours} dedicated (built-in graphics can also borrow RAM)`,
+    }
+  }
+  return result
+}
+
 function checkWindows(needed: number, os: string | null): CheckResult {
   const match = os?.match(/windows\s*(\d+(\.\d+)?)/i)
   let status: Status = 'Unable to determine'
@@ -53,7 +68,7 @@ export function checkRequirements(
     results.push(checkGb('Memory (RAM)', needs.ramGb, hardware.ramGb))
   }
   if (needs.vramGb !== null) {
-    results.push(checkGb('Video memory (VRAM)', needs.vramGb, hardware.vramGb))
+    results.push(checkVram(needs.vramGb, hardware.vramGb, hardware.gpu))
   }
   if (needs.windows !== null) {
     results.push(checkWindows(needs.windows, hardware.os))

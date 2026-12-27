@@ -1,0 +1,8 @@
+{
+  "cpu": "The processor carries out your computer's instructions. It affects how quickly programs do their work. The model name matters, not only the speed in GHz.",
+  "ramGb": "RAM is short-term working space for open programs. More RAM helps you keep more things open at once. It is cleared when you shut down.",
+  "gpu": "The graphics processor creates the picture on your screen. It matters for games, video editing and 3D work. Some are built into the computer and others are separate parts.",
+  "vramGb": "VRAM is memory used for graphics. Built-in graphics can also borrow some of your RAM.",
+  "storageGb": "Storage keeps your files and programs, even when the computer is off. This number is the total size, not the free space.",
+  "os": "The operating system, such as Windows, runs your computer. Some software only works on certain versions."
+}

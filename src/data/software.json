@@ -1,5 +1,29 @@
 [
   {
+    "id": "valorant",
+    "name": "Valorant",
+    "source": "https://support.riotgames.com/en-us/valorant/support-tools/minimum-recommended-pc-specs",
+    "checked": "2026-12-28",
+    "minimum": { "ramGb": 4, "vramGb": 1, "windows": 10, "cpu": "Intel i3-540 or AMD Athlon 200GE", "gpu": "Intel HD 4000 or Radeon R5 220" },
+    "recommended": { "ramGb": 4, "vramGb": 1, "windows": 10, "cpu": "Intel i3-4150 or AMD Ryzen 3 1200", "gpu": "GeForce GT 730 or Radeon R7 240" }
+  },
+  {
+    "id": "gtav-legacy",
+    "name": "GTA V (Legacy)",
+    "source": "https://support.rockstargames.com/articles/lMQXeP2Z1mN3g9oZiBZFR/grand-theft-auto-v-pc-system-requirements",
+    "checked": "2026-12-28",
+    "minimum": { "ramGb": 4, "vramGb": 1, "windows": 10, "cpu": "Core 2 Quad Q6600 or Phenom 9850", "gpu": "GeForce 9800 GT or Radeon HD 4870" },
+    "recommended": { "ramGb": 8, "vramGb": 2, "windows": 10, "cpu": "Core i5 3470 or FX-8350", "gpu": "GeForce GTX 660 or Radeon HD 7870" }
+  },
+  {
+    "id": "fc27",
+    "name": "EA Sports FC 27",
+    "source": "https://www.ea.com/games/ea-sports-fc/fc-27/system-requirements",
+    "checked": "2026-12-28",
+    "minimum": { "ramGb": 8, "vramGb": null, "windows": 10, "cpu": "Intel Core i5-6600K or AMD Ryzen 5 1600", "gpu": "GeForce GTX 1050 Ti or Radeon RX 570" },
+    "recommended": { "ramGb": 12, "vramGb": null, "windows": 10, "cpu": "Intel Core i7-6700 or AMD Ryzen 7 2700X", "gpu": "GeForce GTX 1660 or Radeon RX 5600 XT" }
+  },
+  {
     "id": "hollow-knight",
     "name": "Hollow Knight",
     "source": "https://store.steampowered.com/app/367520",

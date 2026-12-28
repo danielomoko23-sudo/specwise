@@ -1,13 +1,17 @@
 import { useState } from 'react'
-import { Download } from 'lucide-react'
+import { Download, FileText } from 'lucide-react'
 import software from '../../data/software.json'
 import type { HardwareProfile } from '../../types/hardware'
 import type { Software } from '../../types/software'
 import { checkRequirements } from '../../utils/compatibility'
+import { exportDocx } from '../../utils/exportDocx'
 import { exportPdf } from '../../utils/exportPdf'
 import UpgradeList from './UpgradeList'
 
 const programs: Software[] = software
+
+const buttonStyle =
+  'flex cursor-pointer items-center gap-2 rounded bg-copper px-4 py-2 font-semibold text-board disabled:cursor-not-allowed disabled:opacity-50'
 
 export default function CompatibilityPanel({ hardware }: { hardware: HardwareProfile }) {
   const [selectedId, setSelectedId] = useState(programs[0].id)
@@ -34,37 +38,36 @@ export default function CompatibilityPanel({ hardware }: { hardware: HardwarePro
         ))}
       </select>
 
-      {groups.map((group) => {
-        const results = checkRequirements(hardware, group.needs)
-        return (
-          <div key={group.title} className="mt-4">
-            <h3 className="font-semibold">{group.title}</h3>
-            {results.length === 0 && <p className="text-muted">No figures listed here.</p>}
-            <ul>
-              {results.map((result) => (
-                <li key={result.item} className="mt-2">
-                  {result.item}: <strong className="text-copper">{result.status}</strong>
-                  <span className="block text-sm text-muted">
-                    Needs: {result.needs}. Yours: {result.yours}.
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )
-      })}
+      {groups.map((group) => (
+        <div key={group.title} className="mt-4">
+          <h3 className="font-semibold">{group.title}</h3>
+          <ul>
+            {checkRequirements(hardware, group.needs).map((result) => (
+              <li key={result.item} className="mt-2">
+                {result.item}: <strong className="text-copper">{result.status}</strong>
+                <span className="block text-sm text-muted">
+                  Needs: {result.needs}. Yours: {result.yours}.
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
 
       <UpgradeList hardware={hardware} program={program} />
 
-      <button
-        type="button"
-        disabled={isEmpty}
-        onClick={() => exportPdf(hardware, program)}
-        className="mt-4 flex cursor-pointer items-center gap-2 rounded bg-copper px-4 py-2 font-semibold text-board disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <Download size={18} aria-hidden="true" />
-        Download PDF report
-      </button>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" disabled={isEmpty} className={buttonStyle}
+          onClick={() => exportPdf(hardware, program)}>
+          <Download size={18} aria-hidden="true" />
+          Download PDF
+        </button>
+        <button type="button" disabled={isEmpty} className={buttonStyle}
+          onClick={() => exportDocx(hardware, program)}>
+          <FileText size={18} aria-hidden="true" />
+          Download Word
+        </button>
+      </div>
 
       <p className="mt-4 text-sm text-muted">
         Meeting the minimum does not guarantee good performance. Items not shown here,

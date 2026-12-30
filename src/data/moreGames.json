@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "source": "https://www.epicgames.com/help/fortnite-c5719335176219/technical-support-c5719372265755/what-are-the-system-requirements-for-fortnite-on-pc-and-mac-a5720377103003",
+    "checked": "2026-12-29",
+    "minimum": { "ramGb": 8, "vramGb": null, "windows": 10, "cpu": "Core i3-3225", "gpu": "Intel HD 4000 or Radeon Vega 8" },
+    "recommended": { "ramGb": 16, "vramGb": 2, "windows": 10, "cpu": "Core i5-7300U or Ryzen 3 3300U", "gpu": "GeForce GTX 960 or Radeon R9 280" }
+  },
+  {
+    "id": "cs2",
+    "name": "Counter-Strike 2",
+    "source": "https://store.steampowered.com/app/730/CounterStrike_2/",
+    "checked": "2026-12-29",
+    "minimum": { "ramGb": 8, "vramGb": 1, "windows": 10, "cpu": "Core i5-750 (4 threads)", "gpu": "DirectX 11 card with Shader Model 5.0" },
+    "recommended": { "ramGb": null, "vramGb": null, "windows": null, "cpu": null }
+  },
+  {
+    "id": "rocket-league",
+    "name": "Rocket League",
+    "source": "https://store.steampowered.com/app/252950/",
+    "checked": "2026-12-29",
+    "minimum": { "ramGb": 4, "vramGb": null, "windows": 7, "cpu": "2.5 GHz dual-core", "gpu": "GeForce GTX 760 or Radeon R7 270X" },
+    "recommended": { "ramGb": 8, "vramGb": null, "windows": 7, "cpu": "3.0 GHz quad-core", "gpu": "GeForce GTX 1060 or Radeon RX 470" }
+  },
+  {
+    "id": "illustrator",
+    "name": "Adobe Illustrator",
+    "source": "https://helpx.adobe.com/illustrator/desktop/get-started/learn-the-basics/technical-requirements.html",
+    "checked": "2026-12-30",
+    "minimum": { "ramGb": 8, "vramGb": 1, "windows": 10, "cpu": null },
+    "recommended": { "ramGb": 16, "vramGb": 4, "windows": null, "cpu": null }
+  }
+]

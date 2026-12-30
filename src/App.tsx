@@ -6,6 +6,7 @@ import HardwareForm from './components/input/HardwareForm'
 import ReportUpload from './components/input/ReportUpload'
 import ProfilePanel from './components/profiles/ProfilePanel'
 import CompatibilityPanel from './components/compatibility/CompatibilityPanel'
+import WhatCanIRun from './components/compatibility/WhatCanIRun'
 import explanations from './data/explanations.json'
 import type { HardwareProfile } from './types/hardware'
 
@@ -44,6 +45,7 @@ export default function App() {
       <ReportUpload onRead={handleReport} />
       <HardwareForm key={formVersion} initial={draft} onSave={setProfile} />
       <ProfilePanel current={profile} onOpen={setProfile} />
+      <WhatCanIRun hardware={profile} />
       <CompatibilityPanel hardware={profile} />
     </AppShell>
   )

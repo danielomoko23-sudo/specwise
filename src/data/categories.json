@@ -12,5 +12,8 @@
   "photoshop": "Design",
   "illustrator": "Design",
   "vscode": "Coding",
+  "android-studio": "Coding",
+  "visual-studio": "Coding",
+  "pycharm": "Coding",
   "zoom": "Communication"
 }

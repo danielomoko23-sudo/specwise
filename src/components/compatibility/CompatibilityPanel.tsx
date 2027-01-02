@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { Download, FileText } from 'lucide-react'
 import software from '../../data/software.json'
+import moreGames from '../../data/moreGames.json'
 import categoryData from '../../data/categories.json'
 import type { HardwareProfile } from '../../types/hardware'
 import type { Software } from '../../types/software'
 import { checkRequirements } from '../../utils/compatibility'
-import { exportDocx } from '../../utils/exportDocx'
-import { exportPdf } from '../../utils/exportPdf'
+import { exportDocx, exportPdf } from '../../utils/lazyExport'
 import UpgradeList from './UpgradeList'
 
-const programs: Software[] = software
+const programs: Software[] = [...software, ...moreGames]
 const categories: Record<string, string> = categoryData
 const categoryOf = (id: string) => categories[id] ?? 'Other'
 const categoryNames = ['All', ...new Set(programs.map((item) => categoryOf(item.id)))]

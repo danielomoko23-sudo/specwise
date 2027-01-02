@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AppWindow, Cpu, Gauge, HardDrive, MemoryStick, Monitor } from 'lucide-react'
 import AppShell from './components/layout/AppShell'
 import SpecCard from './components/dashboard/SpecCard'
+import AboutSection from './components/dashboard/AboutSection'
 import HardwareForm from './components/input/HardwareForm'
 import ReportUpload from './components/input/ReportUpload'
 import ProfilePanel from './components/profiles/ProfilePanel'
@@ -47,6 +48,7 @@ export default function App() {
       <ProfilePanel current={profile} onOpen={setProfile} />
       <WhatCanIRun hardware={profile} />
       <CompatibilityPanel hardware={profile} />
+      <AboutSection />
     </AppShell>
   )
 }
